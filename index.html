@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTA | أزياء رجالية — دعم شاشات 4K</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--muted:#777;--cream:#f6f3ed;--gold:#b89458;--line:#e8e3da;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topline{background:#171717;color:#eee;text-align:center;padding:8px 12px;font-size:12px;letter-spacing:.3px}
+header{position:sticky;top:0;z-index:20;background:#f6f3edee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1600px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px}.logo span{color:var(--gold)}
+.links{display:flex;gap:27px;font-size:14px;color:#444}.links a:hover{color:var(--gold)}
+.actions{display:flex;align-items:center;gap:12px}.iconbtn{border:1px solid var(--line);background:transparent;border-radius:50px;padding:8px 13px}
+.cart-count{display:inline-grid;place-items:center;background:var(--gold);color:white;border-radius:50%;width:20px;height:20px;font-size:11px;margin-right:5px}
+.hero{max-width:1600px;margin:24px auto 60px;padding:0 24px}
+.hero-inner{min-height:510px;position:relative;overflow:hidden;background:#222;border-radius:5px;display:flex;align-items:center;color:white}
+.hero-inner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.12)),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=3840&q=95') center 38%/cover;transform:scale(1.02)}
+.hero-copy{position:relative;max-width:570px;padding:55px 7%}.eyebrow{color:#d7b77e;font-size:12px;letter-spacing:2px;font-weight:700}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.2;margin:14px 0 18px;font-weight:900}.hero-copy p{color:#eee;line-height:2;max-width:440px;font-size:15px}
+.primary{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;border:0;padding:13px 25px;margin-top:18px;font-weight:700;transition:.2s}.primary:hover{background:#967342;transform:translateY(-2px)}
+.section{max-width:1600px;margin:0 auto 75px;padding:0 24px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}.section-head h2{font-size:29px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cat{height:250px;position:relative;overflow:hidden;background:#ddd}.cat img{width:100%;height:100%;object-fit:cover;transition:.5s}.cat:hover img{transform:scale(1.06)}.cat:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0009)}.cat-label{position:absolute;z-index:1;bottom:18px;right:22px;color:#fff;font-size:21px;font-weight:800}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:24px 0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:transparent;border:1px solid var(--line);padding:8px 16px;color:#555;font-size:13px}.filter.active,.filter:hover{background:#171717;color:white;border-color:#171717}.sort{border:1px solid var(--line);background:transparent;padding:9px 12px;color:#555}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product{min-width:0}.product-img{height:320px;background:#e8e4dc;position:relative;overflow:hidden}.product-img img{width:100%;height:100%;object-fit:cover;transition:.45s}.product:hover .product-img img{transform:scale(1.045)}.tag{position:absolute;top:12px;right:12px;background:white;padding:5px 10px;font-size:11px}.quick{position:absolute;bottom:12px;left:12px;right:12px;background:#fff;border:0;padding:10px;font-weight:700;opacity:0;transform:translateY(8px);transition:.2s}.product:hover .quick{opacity:1;transform:none}.product-info{padding:12px 2px}.product-info h3{font-size:15px;margin:0 0 5px}.meta{font-size:12px;color:var(--muted)}.price{font-weight:800;margin-top:7px}.old{color:#999;text-decoration:line-through;font-size:12px;margin-right:7px;font-weight:400}
+.banner{background:#202020;color:white;display:grid;grid-template-columns:1fr 1fr;min-height:300px;overflow:hidden}.banner img{width:100%;height:100%;object-fit:cover;max-height:360px}.banner-copy{padding:45px;display:flex;flex-direction:column;justify-content:center}.banner-copy h2{font-size:32px;margin:8px 0}.banner-copy p{color:#ccc;line-height:2;font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{border:1px solid var(--line);padding:22px;text-align:center}.feature b{display:block;margin:8px 0}.feature span{font-size:12px;color:var(--muted)}.feature .symbol{font-size:24px;color:var(--gold)}
+footer{background:#171717;color:#eee;padding:48px 24px 22px}.foot{max-width:1500px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.foot p,.foot a{color:#aaa;font-size:13px;line-height:2}.foot h3{font-size:15px}.copyright{max-width:1500px;margin:30px auto 0;border-top:1px solid #333;padding-top:18px;color:#888;font-size:11px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:40}.drawer{position:fixed;top:0;left:0;width:min(390px,92vw);height:100%;background:#fff;z-index:41;padding:24px;transform:translateX(-105%);transition:.3s;overflow:auto}.drawer.open{transform:none}.overlay.show{display:block}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;font-size:25px}.cart-item{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}.cart-item img{width:75px;height:90px;object-fit:cover}.cart-item p{margin:2px 0;font-size:13px}.checkout{width:100%;padding:13px;background:#171717;color:white;border:0;margin-top:18px}
+.toast{position:fixed;bottom:22px;right:50%;transform:translate(50%,20px);background:#171717;color:white;padding:11px 20px;opacity:0;transition:.25s;z-index:60;font-size:13px}.toast.show{opacity:1;transform:translate(50%,0)}
+@media(max-width:850px){.links{display:none}.products{grid-template-columns:repeat(2,1fr)}.product-img{height:280px}.hero-inner{min-height:440px}.categories{gap:10px}.cat{height:190px}.banner{grid-template-columns:1fr}.banner img{max-height:260px}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.nav{padding:12px 16px}.logo{font-size:24px}.hero{padding:0 14px;margin-top:14px}.hero-inner{min-height:430px}.hero-copy{padding:30px 24px}.section{padding:0 14px;margin-bottom:55px}.section-head h2{font-size:23px}.categories{grid-template-columns:1fr 1fr}.cat:last-child{grid-column:span 2;height:170px}.cat{height:160px}.toolbar{align-items:flex-start;flex-direction:column}.products{gap:14px}.product-img{height:230px}.quick{opacity:1;transform:none;font-size:12px}.features{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.banner-copy{padding:30px 24px}}
+
+@media (min-width: 1800px) {
+  .nav { padding: 22px 36px; }
+  .hero-inner { min-height: 680px; }
+  .hero-copy { max-width: 760px; }
+  .hero-copy p { font-size: 19px; }
+  .section-head h2 { font-size: 36px; }
+  .products { gap: 28px; }
+  .product-img { height: 420px; }
+  .product-info h3 { font-size: 18px; }
+  .product-info .meta, .price { font-size: 16px; }
+  .cat { height: 320px; }
+}
+img { image-rendering: auto; }
+
+
+.admin-overlay{display:none;position:fixed;inset:0;background:#0009;z-index:70}
+.admin-overlay.show{display:block}
+.admin-panel{position:fixed;z-index:71;top:0;right:0;width:min(480px,96vw);height:100%;overflow:auto;background:#f8f6f1;padding:24px;transform:translateX(105%);transition:.3s;box-shadow:-15px 0 45px #0002}
+.admin-panel.open{transform:none}
+.admin-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px}
+.admin-top h2{margin:4px 0;font-size:25px}
+.admin-tabs{display:flex;gap:7px;margin:18px 0;flex-wrap:wrap}
+.admin-tab{border:1px solid var(--line);background:transparent;padding:9px 12px;font-size:12px}
+.admin-tab.active{background:#171717;color:#fff;border-color:#171717}
+.admin-content h3{font-size:17px;margin:18px 0 13px}
+.admin-content label{display:block;font-size:12px;font-weight:700;margin:12px 0;color:#555}
+.admin-content input,.admin-content textarea,.admin-content select{display:block;width:100%;margin-top:6px;border:1px solid #ddd6ca;background:#fff;padding:11px;font:inherit;font-size:13px;color:#222;border-radius:2px}
+.admin-content input[type=color]{height:44px;padding:4px}
+.admin-save{width:100%;border:0;background:#171717;color:white;padding:13px;margin-top:13px;font-weight:700}
+.admin-hint{font-size:11px;color:#888;line-height:1.8}
+.admin-subhead{border-top:1px solid var(--line);padding-top:16px;margin-top:24px!important}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:#fff;padding:11px;margin:8px 0;font-size:12px}
+.admin-row button{border:1px solid #ddd;background:#fff;padding:6px 9px;font:inherit}
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post-card{background:#fff;border:1px solid var(--line)}
+.post-card img{width:100%;height:210px;object-fit:cover;display:block}
+.post-card div{padding:15px}.post-card h3{margin:0 0 7px;font-size:16px}.post-card p{margin:0;color:#777;font-size:12px;line-height:1.9}
+@media(max-width:650px){.posts-grid{grid-template-columns:1fr}.post-card img{height:230px}.admin-panel{padding:18px}}
+
+
+/* VANTA DARK LUXE THEME */
+:root{
+ --ink:#f3f0e9;--muted:#aaa49a;--cream:#101113;--gold:#c5a36a;
+ --line:#2b2c2f;--white:#191a1d;
+}
+body{background:radial-gradient(ellipse at 50% -15%,#29231a 0%,#101113 42%,#0c0d0f 100%);color:#f3f0e9}
+.topline{background:#08090a;color:#d8d2c7;border-bottom:1px solid #292725}
+header{background:rgba(16,17,19,.91);border-bottom:1px solid #292a2d}
+.links{color:#d0cbc2}
+.links a:hover{color:#d4b477}
+.iconbtn{border-color:#3a3935;color:#eee;background:#17181b}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold)}
+.hero-inner{background:#171717;box-shadow:0 22px 65px #0008}
+.hero-inner:before{background:linear-gradient(90deg,rgba(5,6,7,.88),rgba(5,6,7,.20)),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=3840&q=95') center 38%/cover}
+.eyebrow{color:#d7b77e}
+.primary{background:#b89458;color:#111}
+.primary:hover{background:#d0b078}
+.section-head p,.meta{color:#aaa49a}
+.cat{background:#222}
+.cat:after{background:linear-gradient(transparent,#000b)}
+.filter{border-color:#3b3b3b;color:#d6d1c8;background:#17181a}
+.filter.active,.filter:hover{background:#c3a16a;color:#111;border-color:#c3a16a}
+.sort{border-color:#3b3b3b;background:#17181a;color:#e7e1d7}
+.product-img{background:#202124}
+.product-img img{filter:saturate(.91)}
+.tag{background:#c5a36a;color:#151515;font-weight:700}
+.quick{background:#e9e2d5;color:#171717}
+.product-info h3{color:#f1eee8}
+.price{color:#e4c58e}
+.old{color:#918a7e}
+.banner{background:#191a1d;border:1px solid #2c2c2c}
+.banner-copy p{color:#c1bbb1}
+.features .feature{border-color:#303033;background:#151619}
+.feature span{color:#aaa49a}
+footer{background:#08090a;border-top:1px solid #292a2d}.social-links a{display:inline-block;padding:3px 0;transition:color .2s}.social-links a:hover{color:#d7b77e}
+.foot p,.foot a{color:#aaa49a}
+.copyright{border-color:#292a2d;color:#777}
+.drawer{background:#17181b;color:#f1eee8}
+.drawer .cart-item{border-color:#333}
+.drawer .cart-item img{background:#292929}
+.drawer .checkout{background:#c5a36a;color:#111;font-weight:800}
+.overlay{background:#000b}
+.toast{background:#c5a36a;color:#111;font-weight:700}
+.admin-panel{background:#141518;color:#f1eee8;box-shadow:-15px 0 55px #0009}
+.admin-top{border-color:#303033}
+.admin-tab{border-color:#393a3e;color:#ddd;background:#1b1c20}
+.admin-tab.active{background:#c5a36a;color:#111;border-color:#c5a36a}
+.admin-content label{color:#c8c1b5}
+.admin-content input,.admin-content textarea,.admin-content select{
+ background:#202125;border-color:#3b3c40;color:#f3f0e9;color-scheme:dark
+}
+.admin-content input::placeholder,.admin-content textarea::placeholder{color:#85817a}
+.admin-save{background:#c5a36a;color:#111}
+.admin-row{background:#1d1e22;border-color:#37383c;color:#eee}
+.admin-row button{background:#292a2e;border-color:#49494c;color:#eee}
+.admin-hint{color:#999}
+.post-card{background:#18191c;border-color:#303033}
+.post-card h3{color:#f1eee8}
+.post-card p{color:#aaa49a}
+.admin-subhead{border-color:#333}
+button,select{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.product,.post-card,.feature{transition:transform .25s,border-color .25s,box-shadow .25s}
+.product:hover,.post-card:hover,.feature:hover{transform:translateY(-4px);border-color:#786342;box-shadow:0 15px 35px #0005}
+::selection{background:#c5a36a;color:#111}
+
+
+.login-overlay{display:none;position:fixed;inset:0;z-index:90;background:#050506df;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:18px}
+.login-overlay.show{display:flex}
+.login-card{position:relative;width:min(430px,100%);background:#17181b;border:1px solid #484039;padding:34px 30px;box-shadow:0 28px 90px #000b}
+.login-close{position:absolute;left:16px;top:12px;color:#eee}
+.login-mark{font-size:30px;font-weight:900;letter-spacing:3px;margin-bottom:18px}
+.login-mark span{color:var(--gold)}
+.login-card h2{font-size:27px;margin:6px 0}
+.login-sub{font-size:13px;color:#aaa49a;line-height:1.9;margin:8px 0 20px}
+.login-card label{display:block;color:#d6d0c6;font-size:12px;margin:14px 0}
+.login-card input{display:block;width:100%;margin-top:7px;padding:13px;background:#222328;color:#fff;border:1px solid #414146;font:inherit;outline:none}
+.login-card input:focus{border-color:var(--gold)}
+.login-message{min-height:20px;color:#e3b7a7;font-size:12px;line-height:1.7}
+.admin-head-actions{display:flex;align-items:center;gap:10px}
+.logout-btn{background:transparent;border:1px solid #514638;color:#d7b77e;padding:7px 12px;font:inherit;font-size:12px}
+
+</style>
+</head>
+<body>
+<div class="topline">توصيل مجاني للطلبات فوق 1500 جنيه — اكتشف تشكيلتنا الجديدة</div>
+<header><nav class="nav">
+<a class="logo" href="#">VANTA<span>.</span></a>
+<div class="links"><a href="#home">الرئيسية</a><a href="#categories">التصنيفات</a><a href="#shop">تسوق الآن</a><a href="#about">عن VANTA</a></div>
+<div class="actions"><button class="iconbtn" id="adminEntryBtn" onclick="openAdmin()">⚙ إعدادات المالك</button><button class="iconbtn" onclick="document.getElementById('shop').scrollIntoView()">⌕ بحث</button><button class="iconbtn" onclick="openCart()">الحقيبة <span class="cart-count" id="count">0</span></button></div>
+</nav></header>
+<main id="home">
+<section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">VANTA MEN / COLLECTION 2026</div><h1>أناقة بسيطة.<br>حضور لا يُنسى.</h1><p>اختيارات رجالية بتفاصيل مدروسة، خامات مريحة، وقصّات تناسب يومك من أول الصباح لآخره.</p><a class="primary" href="#shop">اكتشف التشكيلة <span>←</span></a></div></div></section>
+<section class="section" id="categories"><div class="section-head"><div><h2>اختار ستايلك</h2><p>قطع أساسية لكل مناسبة</p></div></div>
+<div class="categories">
+<a class="cat" href="#shop" onclick="setFilter('قمصان')"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=3840&q=95" alt="قمصان رجالي"><span class="cat-label">قمصان</span></a>
+<a class="cat" href="#shop" onclick="setFilter('تيشيرتات')"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=3840&q=95" alt="تيشيرتات"><span class="cat-label">تيشيرتات</span></a>
+<a class="cat" href="#shop" onclick="setFilter('بناطيل')"><img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=3840&q=95" alt="بناطيل رجالي" onerror="this.src='https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=3840&q=95'"><span class="cat-label">بناطيل</span></a>
+</div></section>
+<section class="section" id="shop"><div class="section-head"><div><h2>الأكثر اختيارًا</h2><p>تشكيلة منتقاة لتفاصيل يومك</p></div><span class="meta">عرض تجريبي للمتجر</span></div>
+<div class="toolbar"><div class="filters"><button class="filter active" onclick="setFilter('الكل',this)">الكل</button><button class="filter" onclick="setFilter('قمصان',this)">قمصان</button><button class="filter" onclick="setFilter('تيشيرتات',this)">تيشيرتات</button><button class="filter" onclick="setFilter('بناطيل',this)">بناطيل</button><button class="filter" onclick="setFilter('جاكيتات',this)">جاكيتات</button></div><select class="sort" onchange="sortProducts(this.value)"><option value="default">ترتيب المنتجات</option><option value="low">السعر: الأقل أولًا</option><option value="high">السعر: الأعلى أولًا</option></select></div>
+<div class="products" id="products"></div>
+</section>
+<section class="section"><div class="banner"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=3840&q=95" alt="إطلالة رجالية أنيقة"><div class="banner-copy"><div class="eyebrow">THE EVERYDAY EDIT</div><h2>خليك على طبيعتك.</h2><p>ستايل عملي بتفاصيل أنيقة. اختار القطع اللي تقدر تعتمد عليها وتنسقها بطريقتك.</p><a href="#shop" class="primary">تسوق المجموعة</a></div></div></section>
+
+<section class="section" id="journal"><div class="section-head"><div><h2>من VANTA</h2><p>أفكار وتنسيقات وإصدارات جديدة</p></div></div><div class="posts-grid" id="postsGrid"></div></section>
+<section class="section" id="about"><div class="section-head"><div><h2>تجربة تسوق أسهل</h2><p>تفاصيل صغيرة تصنع فرقًا كبيرًا</p></div></div><div class="features"><div class="feature"><div class="symbol">◇</div><b>اختيارات منتقاة</b><span>قطع أساسية بتصميمات سهلة التنسيق</span></div><div class="feature"><div class="symbol">↺</div><b>استبدال مرن</b><span>سياسة استبدال واضحة حسب شروط المتجر</span></div><div class="feature"><div class="symbol">□</div><b>توصيل لباب البيت</b><span>خيارات توصيل داخل مصر</span></div></div></section>
+</main>
+<footer><div class="foot"><div><a class="logo" href="#">VANTA<span>.</span></a><p>أساسيات رجالية بروح عصرية. متجر تجريبي قابل للتخصيص وإضافة منتجاتك وبيانات التواصل الحقيقية.</p></div><div><h3>روابط سريعة</h3><p><a href="#shop">كل المنتجات</a><br><a href="#categories">التصنيفات</a><br><a href="#about">عن المتجر</a></p></div><div><h3>تابعنا وتواصل معنا</h3>
+<p class="social-links">
+<a href="https://www.instagram.com/_7_mahmoud_2009/" target="_blank" rel="noopener noreferrer">◎ إنستجرام: @_7_mahmoud_2009</a><br>
+<a href="https://www.tiktok.com/@mahmoud_bm1" target="_blank" rel="noopener noreferrer">♪ تيك توك: @mahmoud_bm1</a><br>
+<a href="https://wa.me/201220586692" target="_blank" rel="noopener noreferrer">◉ واتساب: 01220586692</a>
+</p></div></div><div class="copyright">© 2026 VANTA. جميع الحقوق محفوظة.</div></footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>حقيبة التسوق</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"><p class="meta">حقيبتك فارغة حاليًا.</p></div><div id="cartTotal"></div><button class="checkout" onclick="checkout()">إتمام الطلب عبر واتساب</button></aside>
+
+<div class="login-overlay" id="loginOverlay" onclick="closeLoginFromBackdrop(event)">
+ <section class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <button class="close login-close" onclick="closeLogin()">×</button>
+  <div class="login-mark">VANTA<span>.</span></div>
+  <div class="eyebrow">OWNER ACCESS</div>
+  <h2 id="loginTitle">دخول المالك</h2>
+  <p class="login-sub">سجّل الدخول للوصول إلى إعدادات المتجر وإدارة المنتجات والمنشورات.</p>
+  <form id="ownerLoginForm" onsubmit="event.preventDefault();ownerLogin()">
+   <label>البريد الإلكتروني<input id="ownerEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني للمالك" required></label>
+   <label>كلمة المرور<input id="ownerPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" required></label>
+   <button class="admin-save" id="ownerLoginBtn" type="submit">تسجيل الدخول</button>
+  </form>
+  <p class="login-message" id="loginMessage" aria-live="polite"></p>
+  <p class="admin-hint">تسجيل الدخول الفعلي يحتاج إعداد Firebase وربط المشروع. لن تُحفظ كلمة المرور داخل الموقع.</p>
+ </section>
+</div>
+
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdmin()"></div>
+<aside class="admin-panel" id="adminPanel" aria-label="لوحة التحكم">
+  <div class="admin-top"><div><span class="eyebrow">VANTA CONTROL</span><h2>لوحة التحكم</h2></div><div class="admin-head-actions"><button class="logout-btn" onclick="ownerLogout()">خروج</button><button class="close" onclick="closeAdmin()">×</button></div></div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="showAdminTab('settings',this)">إعدادات المتجر</button>
+    <button class="admin-tab" onclick="showAdminTab('productsAdmin',this)">المنتجات</button>
+    <button class="admin-tab" onclick="showAdminTab('postsAdmin',this)">المنشورات</button>
+  </div>
+  <div class="admin-content" id="settings">
+    <h3>التحكم في واجهة الموقع</h3>
+    <label>اسم المتجر<input id="storeNameInput" value="VANTA"></label>
+    <label>شريط الإعلان<input id="announcementInput" value="توصيل مجاني للطلبات فوق 1500 جنيه — اكتشف تشكيلتنا الجديدة"></label>
+    <label>عنوان الواجهة<textarea id="heroTitleInput" rows="2">أناقة بسيطة.
+حضور لا يُنسى.</textarea></label>
+    <label>وصف الواجهة<textarea id="heroDescInput" rows="3">اختيارات رجالية بتفاصيل مدروسة، خامات مريحة، وقصّات تناسب يومك من أول الصباح لآخره.</textarea></label>
+    <label>لون التمييز<input id="accentInput" type="color" value="#b89458"></label>
+    <button class="admin-save" onclick="saveStoreSettings()">حفظ إعدادات الموقع</button>
+    <p class="admin-hint">الإعدادات تُحفظ على هذا المتصفح والجهاز فقط في هذه النسخة التجريبية.</p>
+  </div>
+  <div class="admin-content" id="productsAdmin" hidden>
+    <h3>إضافة منتج جديد</h3>
+    <label>اسم المنتج<input id="newProductName" placeholder="مثال: قميص كتان"></label>
+    <label>التصنيف<select id="newProductCat"><option>قمصان</option><option>تيشيرتات</option><option>بناطيل</option><option>جاكيتات</option></select></label>
+    <label>السعر بالجنيه<input id="newProductPrice" type="number" min="1" placeholder="650"></label>
+    <label>رابط صورة المنتج<input id="newProductImg" type="url" placeholder="https://..."></label>
+    <button class="admin-save" onclick="addAdminProduct()">إضافة المنتج</button>
+    <h3 class="admin-subhead">إدارة المنتجات الحالية</h3><div id="adminProductList"></div>
+  </div>
+  <div class="admin-content" id="postsAdmin" hidden>
+    <h3>نشر تدوينة أو إعلان</h3>
+    <label>عنوان المنشور<input id="newPostTitle" placeholder="وصلت التشكيلة الجديدة"></label>
+    <label>نص المنشور<textarea id="newPostText" rows="3" placeholder="اكتب تفاصيل المنشور..."></textarea></label>
+    <label>رابط صورة المنشور<input id="newPostImg" type="url" placeholder="https://..."></label>
+    <button class="admin-save" onclick="addAdminPost()">نشر على الموقع</button>
+    <h3 class="admin-subhead">المنشورات المنشورة</h3><div id="adminPostList"></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast">تمت إضافة المنتج إلى الحقيبة</div>
+<script>
+const items=[
+{id:1,name:'قميص أوكسفورد كلاسيك',cat:'قمصان',price:690,old:820,img:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=3840&q=95',tag:'الأكثر مبيعًا'},
+{id:2,name:'تيشيرت قطن أساسي',cat:'تيشيرتات',price:390,old:0,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=3840&q=95',tag:'جديد'},
+{id:3,name:'بنطال تشينو يومي',cat:'بناطيل',price:790,old:0,img:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=3840&q=95',tag:''},
+{id:4,name:'جاكيت كاجوال خفيف',cat:'جاكيتات',price:1290,old:1490,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=3840&q=95',tag:'عرض'},
+{id:5,name:'قميص كتان صيفي',cat:'قمصان',price:750,old:0,img:'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=3840&q=95',tag:''},
+{id:6,name:'تيشيرت أوفرسايز',cat:'تيشيرتات',price:450,old:0,img:'https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=3840&q=95',tag:'جديد'},
+{id:7,name:'بنطال جينز مستقيم',cat:'بناطيل',price:890,old:990,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=3840&q=95',tag:''},
+{id:8,name:'جاكيت دنيم',cat:'جاكيتات',price:1390,old:0,img:'https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=3840&q=95',tag:''}
+];
+let cart=[],filter='الكل',sort='default';
+const money=n=>n.toLocaleString('en-US')+' ج.م';
+function render(){let list=items.filter(x=>filter==='الكل'||x.cat===filter);if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);
+document.getElementById('products').innerHTML=list.map(x=>`<article class="product"><div class="product-img"><img loading="lazy" src="${x.img}" alt="${x.name}">${x.tag?`<span class="tag">${x.tag}</span>`:''}<button class="quick" onclick="addCart(${x.id})">أضف إلى الحقيبة +</button></div><div class="product-info"><h3>${x.name}</h3><div class="meta">${x.cat} · متوفر بمقاسات مختلفة</div><div class="price">${money(x.price)} ${x.old?`<span class="old">${money(x.old)}</span>`:''}</div></div></article>`).join('')}
+function setFilter(f,el){filter=f;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.textContent.trim()===(f==='الكل'?'الكل':f)));render()}
+function sortProducts(v){sort=v;render()}
+function addCart(id){let p=items.find(x=>x.id===id),found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCart();let t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1500)}
+function updateCart(){document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><img src="${x.img}"><div><b>${x.name}</b><p>${money(x.price)}</p><p>الكمية: ${x.qty} <button onclick="changeQty(${x.id},-1)">−</button> <button onclick="changeQty(${x.id},1)">+</button></p></div></div>`).join(''):'<p class="meta">حقيبتك فارغة حاليًا.</p>';let total=cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById('cartTotal').innerHTML=cart.length?`<h3>الإجمالي: ${money(total)}</h3>`:''}
+function changeQty(id,n){let x=cart.find(p=>p.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(p=>p.id!==id)}updateCart()}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function checkout(){if(!cart.length){alert('أضف منتجات إلى الحقيبة أولًا');return}let text='مرحبًا، أريد طلب المنتجات التالية:%0A'+cart.map(x=>`${x.name} - الكمية ${x.qty} - ${x.price*x.qty} جنيه`).join('%0A')+'%0Aالإجمالي: '+cart.reduce((s,x)=>s+x.price*x.qty,0)+' جنيه';alert('هذه نسخة تجريبية. أضف رقم واتساب متجرك داخل كود الموقع لتفعيل الطلبات.\\n\\n'+decodeURIComponent(text.replaceAll('%0A','\n')))}
+render();updateCart();renderPosts();loadStoreSettings();initOwnerAuth();
+
+let posts = [
+ {title:'كيف تختار القميص المناسب؟',text:'ابدأ بالمقاس المريح واللون السهل في التنسيق، واختار خامة تناسب استخدامك اليومي.',img:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1000&q=90'},
+ {title:'أساسيات خزانة الرجل',text:'قطع بسيطة مثل التيشيرت السادة والبنطال الكلاسيكي تساعدك على تكوين إطلالات متنوعة.',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=90'}
+];
+
+const OWNER_EMAIL = 'mahmoudsobieh511@gmail.com';
+let ownerAuthenticated = false;
+let firebaseAuthInstance = null;
+let firebaseReady = false;
+
+/*
+  إعداد Firebase المطلوب:
+  1) أنشئ مشروعًا في Firebase Console.
+  2) فعّل Authentication > Email/Password.
+  3) أضف حساب المالك من Firebase Console.
+  4) ضع إعدادات تطبيق الويب العامة في الكائن أدناه.
+  5) أضف نطاق موقعك إلى Authorized domains.
+  لا تضع كلمة مرور المالك أو أي مفتاح خدمة سري في هذا الملف.
+*/
+const firebaseConfig = {
+  apiKey: 'YOUR_FIREBASE_WEB_API_KEY',
+  authDomain: 'YOUR_PROJECT.firebaseapp.com',
+  projectId: 'YOUR_PROJECT_ID',
+  appId: 'YOUR_FIREBASE_APP_ID'
+};
+async function initOwnerAuth(){
+ try{
+  if(!firebaseConfig.apiKey.startsWith('YOUR_') && !firebaseConfig.projectId.startsWith('YOUR_')){
+   const appMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+   const authMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+   const app=appMod.initializeApp(firebaseConfig);
+   firebaseAuthInstance=authMod.getAuth(app);
+   firebaseReady=true;
+   authMod.onAuthStateChanged(firebaseAuthInstance,user=>{
+    ownerAuthenticated=!!user && (user.email||'').toLowerCase()===OWNER_EMAIL;
+    if(!ownerAuthenticated)closeAdmin();
+   });
+  }
+ }catch(err){console.error('Firebase setup error',err);firebaseReady=false}
+}
+async function ownerLogin(){
+ const email=document.getElementById('ownerEmail').value.trim().toLowerCase();
+ const password=document.getElementById('ownerPassword').value;
+ const message=document.getElementById('loginMessage');
+ const button=document.getElementById('ownerLoginBtn');
+ if(email!==OWNER_EMAIL){message.textContent='هذا الحساب غير مصرح له بإدارة المتجر.';return}
+ if(!firebaseReady || !firebaseAuthInstance){message.textContent='تسجيل الدخول لم يُفعّل بعد. أكمل إعداد Firebase داخل ملف الموقع أولًا.';return}
+ button.disabled=true;button.textContent='جارٍ التحقق...';message.textContent='';
+ try{
+  const authMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+  const result=await authMod.signInWithEmailAndPassword(firebaseAuthInstance,email,password);
+  if((result.user.email||'').toLowerCase()!==OWNER_EMAIL)throw new Error('unauthorized');
+  ownerAuthenticated=true;document.getElementById('ownerPassword').value='';
+  closeLogin();showAdminPanel();
+ }catch(err){
+  message.textContent=err.code==='auth/invalid-credential'?'البريد الإلكتروني أو كلمة المرور غير صحيحة.':'تعذّر تسجيل الدخول. تأكد من إعداد Firebase وبيانات الحساب.';
+ }finally{button.disabled=false;button.textContent='تسجيل الدخول'}
+}
+function openAdmin(){
+ if(ownerAuthenticated){showAdminPanel();return}
+ document.getElementById('loginOverlay').classList.add('show');
+ document.getElementById('loginMessage').textContent='';
+}
+function showAdminPanel(){document.getElementById('adminPanel').classList.add('open');document.getElementById('adminOverlay').classList.add('show');refreshAdminLists()}
+function closeLogin(){document.getElementById('loginOverlay').classList.remove('show')}
+function closeLoginFromBackdrop(e){if(e.target.id==='loginOverlay')closeLogin()}
+async function ownerLogout(){
+ try{
+  if(firebaseAuthInstance){const authMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');await authMod.signOut(firebaseAuthInstance)}
+ }catch(e){}
+ ownerAuthenticated=false;closeAdmin();
+}
+
+function closeAdmin(){document.getElementById('adminPanel').classList.remove('open');document.getElementById('adminOverlay').classList.remove('show')}
+function showAdminTab(id,btn){document.querySelectorAll('.admin-content').forEach(x=>x.hidden=true);document.getElementById(id).hidden=false;document.querySelectorAll('.admin-tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function saveStoreSettings(){
+ const name=document.getElementById('storeNameInput').value.trim()||'VANTA';
+ document.querySelectorAll('.logo').forEach(x=>x.innerHTML=name+'<span>.</span>');
+ document.querySelector('.topline').textContent=document.getElementById('announcementInput').value;
+ document.querySelector('.hero-copy h1').textContent=document.getElementById('heroTitleInput').value;
+ document.querySelector('.hero-copy p').textContent=document.getElementById('heroDescInput').value;
+ document.documentElement.style.setProperty('--gold',document.getElementById('accentInput').value);
+ const settings={name,announcement:document.getElementById('announcementInput').value,title:document.getElementById('heroTitleInput').value,desc:document.getElementById('heroDescInput').value,accent:document.getElementById('accentInput').value};
+ try{localStorage.setItem('vantaSettings',JSON.stringify(settings))}catch(e){}
+ alert('تم حفظ إعدادات الموقع على هذا الجهاز');
+}
+function loadStoreSettings(){try{const s=JSON.parse(localStorage.getItem('vantaSettings')||'null');if(!s)return;
+ document.getElementById('storeNameInput').value=s.name;document.getElementById('announcementInput').value=s.announcement;document.getElementById('heroTitleInput').value=s.title;document.getElementById('heroDescInput').value=s.desc;document.getElementById('accentInput').value=s.accent;
+ document.querySelectorAll('.logo').forEach(x=>x.innerHTML=s.name+'<span>.</span>');document.querySelector('.topline').textContent=s.announcement;document.querySelector('.hero-copy h1').textContent=s.title;document.querySelector('.hero-copy p').textContent=s.desc;document.documentElement.style.setProperty('--gold',s.accent);
+ }catch(e){}}
+function addAdminProduct(){
+ const name=document.getElementById('newProductName').value.trim(),cat=document.getElementById('newProductCat').value,price=Number(document.getElementById('newProductPrice').value),img=document.getElementById('newProductImg').value.trim();
+ if(!name||!price||!img){alert('اكتب اسم المنتج والسعر ورابط الصورة');return}
+ if(!/^https?:\/\//i.test(img)){alert('رابط الصورة يجب أن يبدأ بـ https:// أو http://');return}
+ items.unshift({id:Date.now(),name,cat,price,old:0,img,tag:'جديد'});render();refreshAdminLists();['newProductName','newProductPrice','newProductImg'].forEach(id=>document.getElementById(id).value='');alert('تمت إضافة المنتج للواجهة')}
+function removeAdminProduct(id){items=items.filter(x=>x.id!==id);cart=cart.filter(x=>x.id!==id);render();updateCart();refreshAdminLists()}
+function addAdminPost(){
+ const title=document.getElementById('newPostTitle').value.trim(),text=document.getElementById('newPostText').value.trim(),img=document.getElementById('newPostImg').value.trim();
+ if(!title||!text||!img){alert('أكمل عنوان المنشور والنص ورابط الصورة');return}
+ if(!/^https?:\/\//i.test(img)){alert('رابط الصورة يجب أن يبدأ بـ https:// أو http://');return}
+ posts.unshift({title,text,img});renderPosts();refreshAdminLists();['newPostTitle','newPostText','newPostImg'].forEach(id=>document.getElementById(id).value='');alert('تم نشر المنشور على واجهة الموقع')}
+function removeAdminPost(i){posts.splice(i,1);renderPosts();refreshAdminLists()}
+function renderPosts(){document.getElementById('postsGrid').innerHTML=posts.map(p=>`<article class="post-card"><img loading="lazy" src="${p.img}" alt=""><div><h3>${p.title}</h3><p>${p.text}</p></div></article>`).join('')}
+function refreshAdminLists(){
+ document.getElementById('adminProductList').innerHTML=items.map(p=>`<div class="admin-row"><span>${p.name} — ${money(p.price)}</span><button onclick="removeAdminProduct(${p.id})">حذف</button></div>`).join('')||'<p class="meta">لا توجد منتجات.</p>';
+ document.getElementById('adminPostList').innerHTML=posts.map((p,i)=>`<div class="admin-row"><span>${p.title}</span><button onclick="removeAdminPost(${i})">حذف</button></div>`).join('')||'<p class="meta">لا توجد منشورات.</p>';
+}
+
+</script>
+</body></html>
