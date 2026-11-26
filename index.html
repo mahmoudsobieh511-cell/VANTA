@@ -269,28 +269,51 @@ function updateCart(){document.getElementById('count').textContent=cart.reduce((
 function changeQty(id,n){let x=cart.find(p=>p.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(p=>p.id!==id)}updateCart()}
 function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+
 function checkout(){
   if(!cart.length){
     alert('أضف منتجات إلى الحقيبة أولًا');
     return;
   }
 
-  const phone = '201220586692';
-  const lines = cart.map(x =>
-    `${x.name} - الكمية ${x.qty} - ${x.price * x.qty} جنيه`
+  if(!navigator.geolocation){
+    alert('المتصفح لا يدعم تحديد الموقع');
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(position){
+      const phone = '201220586692';
+
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+
+      const mapLink = `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+      const lines = cart.map(x =>
+        `${x.name} - الكمية ${x.qty} - ${x.price * x.qty} جنيه`
+      );
+
+      const total = cart.reduce((sum,x) => sum + x.price*x.qty,0);
+
+      const message = [
+        'مرحبًا، أريد طلب المنتجات التالية:',
+        '',
+        ...lines,
+        '',
+        `الإجمالي: ${total} جنيه`,
+        '',
+        `موقع التوصيل: ${mapLink}`
+      ].join('\n');
+
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    },
+    function(){
+      alert('لم نتمكن من تحديد موقعك. اسمح للموقع بالوصول إلى الموقع الجغرافي وحاول مرة أخرى.');
+    },
+    {enableHighAccuracy:true, timeout:15000}
   );
-  const total = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
-
-  const message = [
-    'مرحبًا، أريد طلب المنتجات التالية:',
-    '',
-    ...lines,
-    '',
-    `الإجمالي: ${total} جنيه`
-  ].join('\n');
-
-  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-  window.open(url, '_blank');
 }
 render();updateCart();renderPosts();loadStoreSettings();initOwnerAuth();
 
