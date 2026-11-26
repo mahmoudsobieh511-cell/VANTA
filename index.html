@@ -269,7 +269,29 @@ function updateCart(){document.getElementById('count').textContent=cart.reduce((
 function changeQty(id,n){let x=cart.find(p=>p.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(p=>p.id!==id)}updateCart()}
 function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
-function checkout(){if(!cart.length){alert('أضف منتجات إلى الحقيبة أولًا');return}let text='مرحبًا، أريد طلب المنتجات التالية:%0A'+cart.map(x=>`${x.name} - الكمية ${x.qty} - ${x.price*x.qty} جنيه`).join('%0A')+'%0Aالإجمالي: '+cart.reduce((s,x)=>s+x.price*x.qty,0)+' جنيه';alert('هذه نسخة تجريبية. أضف رقم واتساب متجرك داخل كود الموقع لتفعيل الطلبات.\\n\\n'+decodeURIComponent(text.replaceAll('%0A','\n')))}
+function checkout(){
+  if(!cart.length){
+    alert('أضف منتجات إلى الحقيبة أولًا');
+    return;
+  }
+
+  const phone = '201220586692';
+  const lines = cart.map(x =>
+    `${x.name} - الكمية ${x.qty} - ${x.price * x.qty} جنيه`
+  );
+  const total = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
+
+  const message = [
+    'مرحبًا، أريد طلب المنتجات التالية:',
+    '',
+    ...lines,
+    '',
+    `الإجمالي: ${total} جنيه`
+  ].join('\n');
+
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+}
 render();updateCart();renderPosts();loadStoreSettings();initOwnerAuth();
 
 let posts = [
